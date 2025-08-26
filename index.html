@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple App Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .preview {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>App Generator</h1>
+    <input type="text" id="appName" placeholder="App Name" required>
+    <textarea id="appDesc" placeholder="App Description" rows="4" required></textarea>
+    <select id="themeColor">
+      <option value="#007bff">Blue</option>
+      <option value="#28a745">Green</option>
+      <option value="#dc3545">Red</option>
+      <option value="#6f42c1">Purple</option>
+      <option value="#343a40">Dark</option>
+    </select>
+    <button onclick="generateApp()">Generate App Preview</button>
+
+    <div id="appPreview" class="preview" style="display:none;"></div>
+  </div>
+
+  <script>
+    function generateApp() {
+      const name = document.getElementById('appName').value;
+      const desc = document.getElementById('appDesc').value;
+      const color = document.getElementById('themeColor').value;
+
+      const preview = document.getElementById('appPreview');
+      preview.style.backgroundColor = color;
+      preview.innerHTML = `
+        <h2>${name}</h2>
+        <p>${desc}</p>
+        <button style="padding:10px 20px; background:white; color:${color}; border:none; border-radius:4px;">Launch ${name}</button>
+      `;
+      preview.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
